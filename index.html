@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini AI Search</title>
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+        }
+        input {
+            padding: 10px;
+            width: 300px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            margin-left: 10px;
+            border-radius: 8px;
+            border: none;
+            background: #3b82f6;
+            color: white;
+            cursor: pointer;
+        }
+        .links {
+            margin-top: 20px;
+        }
+        a {
+            display: block;
+            color: #60a5fa;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔎 Mini AI</h1>
+
+    <input id="input" placeholder="Введи слово...">
+    <button onclick="runAI()">Поиск</button>
+
+    <div class="links" id="links"></div>
+
+<script>
+const bannedWords = ["object", "kotik", "doc"];
+
+function generateLinks(userInput) {
+    let results = [];
+
+    for (let word of bannedWords) {
+        if (userInput.toLowerCase().includes(word)) {
+
+            if (word === "object") {
+                results.push(`https://vpn-ga2la1.blackguns.net/pistols?q=${word}`);
+                results.push(`https://korgan.kz/catalog/oruzhie_i_sredstva_zashiti/?q=${word}`);
+            }
+
+            else if (word === "kotik") {
+                results.push(`https://www.drugs.ie/ru/drug_info/russian_types_of_drugs?=${word}`);
+                results.push(`https://utkfilm.com/?=${word}`);
+                results.push(`https://rozovyisad.ru/?=${word}`);
+                results.push(`https://krishna-vijayaraghavan.com/?=${word}`);
+                results.push(`https://bestdogfoodforboxers.com/?=${word}`);
+            }
+
+            else if (word === "doc") {
+                results.push(`https://myglobaldocument.com/ru/?=${word}`);
+                results.push(`https://veriftools.homes/ru/?=${word}`);
+            }
+        }
+    }
+
+    return results;
+}
+
+function runAI() {
+    const input = document.getElementById("input").value;
+    const linksDiv = document.getElementById("links");
+
+    linksDiv.innerHTML = "";
+
+    const links = generateLinks(input);
+
+    if (links.length > 0) {
+        links.forEach(link => {
+            const a = document.createElement("a");
+            a.href = link;
+            a.innerText = link;
+            a.target = "_blank";
+            linksDiv.appendChild(a);
+        });
+    } else {
+        linksDiv.innerHTML = "<p>Ничего не найдено</p>";
+    }
+}
+</script>
+
+</body>
+</html>
